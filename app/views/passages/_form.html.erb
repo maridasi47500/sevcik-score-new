@@ -1,3 +1,7 @@
+<p>donne un nom à ce passage</p>
+<%@x= " Clef Armure Mesure Accord Gammes Hauteur Liaison Point_d'orgue Silence Duolet Triolet Quartolet Quintolet Sextolet Septolet Bécarre Bémol Dièse Nuance Caractère Dissonance Unisson Octave Tempo Timbre Staccato Staccatissimo Marcato Martellato Tenuto Appoggiature Gruppetto Mordant Trémolo Trille  Vibrato".split(" ").map{|h|h.gsub("_"," ")}%>
+
+<%=select_tag :name_passage, options_for_select(@x), {onchange: "passage_title.value='passage de '+this.value;return false;"}%>
 <%= form_with(model: passage) do |form| %>
   <% if passage.errors.any? %>
     <div style="color: red">
