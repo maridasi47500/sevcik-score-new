@@ -7,31 +7,39 @@ de
     <%= passage.piece.name %>
 </strong>
   </p>
+    <%if passage.description.to_s.length > 0 %>
   <p>
     <%= link_to "back to the score", passage.piece %>
     <strong>Description:</strong>
     <%= passage.description %>
   </p>
+<%end%>
 
 
 
+    <%if passage.beginbar.to_i > 0 %>
   <p>
     <strong>Beginbar:</strong>
     <%= passage.beginbar %>
   </p>
+<%end%>
 
+    <%if passage.endbar.to_i > 0 %>
   <p>
     <strong>Endbar:</strong>
     <%= passage.endbar %>
   </p>
+<%end%>
 
 
 
+    <%if passage.myscore.to_s.length > 0 %>
   <p>
     <strong>Photo of Myscore:</strong>
 <br>
     <img src="/uploads/<%= passage.myscore %>" />
   </p>
+<%end%>
   <p>
 <iframe style="width:90%;height:200px;" src="/uploads/passage<%=passage.id%>/passage<%=passage.id%>.html">
 </iframe>

@@ -8,6 +8,7 @@
 ![alt text](sevcik5.png)
 ![alt text](sevcik6.png)
 ![alt text](sevcik7.png)
+![alt text](sevcik8.png)
 ````
 mkdir -p ~/path/to/venv
 python3 -m venv ~/path/to/venv
