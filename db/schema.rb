@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_25_013817) do
+ActiveRecord::Schema[8.0].define(version: 2026_01_23_022758) do
   create_table "passages", force: :cascade do |t|
     t.string "description"
     t.string "title"
@@ -21,6 +21,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_25_013817) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "passagetype_id"
+    t.string "notes"
   end
 
   create_table "passagetypes", force: :cascade do |t|

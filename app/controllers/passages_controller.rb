@@ -72,6 +72,6 @@ class PassagesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def passage_params
-      params.expect(passage: [ :description, :title, :piece_id, :endbar, :beginbar, :myscore, :passagetype_id, :different_signature_attributes => {} ])
+      params.expect(passage: [ :notes, :description, :title, :piece_id, :endbar, :beginbar, :myscore, :passagetype_id, :different_signature_attributes => {} ])
     end
 end

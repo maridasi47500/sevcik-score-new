@@ -6,6 +6,28 @@ class Passage < ApplicationRecord
 belongs_to :passagetype, optional: true
 has_one :different_signature, class_name: "Signature"
 accepts_nested_attributes_for :different_signature
+before_create :hey
+before_update :hey
+def hey
+@score="
+
+<lilypond fragment staffsize=26>
+  \\key #{(different_signature.try(:mykey) or piece.key_signature).sub(" "," \\")}
+  \\numericTimeSignature
+  \\time #{piece.time_signature}
+  #{notes}
+</lilypond>
+"
+
+p @score
+
+wow="./public/uploads/"
+hi=self.title.parameterize
+p wow+hi
+File.write(wow+"passage"+self.id.to_s+".html", @score)
+@hey=`(cd #{wow} && lilypond-book passage#{id}.html -f html --output passage#{id})`
+
+end
 belongs_to :piece
 def myscore=(uploaded_io)
 File.open(Rails.root.join('public', 'uploads', uploaded_io.original_filename), 'wb') do |file|
