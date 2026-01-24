@@ -23,7 +23,7 @@
     <%= form.label :key_signature, style: "display: block" %>
 <%keys=piece.key_signature.split(" ")%>
 <select value="<%=keys[0]%>" id="key1" onchange="piece_key_signature.value=key1.value+' '+key2.value">
-<%["a","b","c","cis","des","d", "dis","ees","e","f"].each do |h|%>
+<%["a","b","c","cis","des","d", "dis","ees","e","f","fis","ges","g"].each do |h|%>
 <option <%=keys[0] == h ? "selected=\"selected\"" : ""%> value="<%=h%>"><%=h%>
 </option>
 <%end%>
