@@ -14,7 +14,7 @@ def hey
 <lilypond fragment staffsize=26>
   \\key #{(different_signature.try(:mykey) or piece.key_signature).sub(" "," \\")}
   \\numericTimeSignature
-  \\time #{piece.time_signature}
+  \\time #{different_signature.try(:mytime) or piece.time_signature}
   #{notes}
 </lilypond>
 "
